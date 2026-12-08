@@ -1,0 +1,439 @@
+/*
+ * MoneyNest | Tinted Glass Edition
+ * Subtle, strongly tinted frosted surfaces rather than clear/translucent glass.
+ * Preserves the existing deep green, sea green, mint and white palette.
+ *
+ * Layer order: globals.css -> premium.css -> readability.css -> tinted-glass.css
+ * Business logic, routing, typography scale and density are unchanged.
+ */
+
+:root {
+  --glass-ink: #19483f;
+  --glass-border: rgba(172, 208, 185, .60);
+  --glass-border-bright: rgba(255, 255, 255, .90);
+  --glass-surface: linear-gradient(150deg,
+    rgba(255, 255, 255, .94) 2%,
+    rgba(244, 251, 246, .89) 58%,
+    rgba(232, 245, 236, .88) 100%);
+  --glass-surface-light: linear-gradient(135deg,
+    rgba(255, 255, 255, .96),
+    rgba(239, 249, 242, .92));
+  --glass-surface-deep: linear-gradient(150deg,
+    rgba(237, 249, 241, .94),
+    rgba(220, 240, 226, .89));
+  --glass-shadow: 0 15px 42px rgba(25, 72, 63, .085),
+                  0 3px 10px rgba(25, 72, 63, .035),
+                  inset 0 1px 0 rgba(255, 255, 255, .95);
+  --glass-shadow-hover: 0 22px 54px rgba(25, 72, 63, .13),
+                        0 4px 12px rgba(25, 72, 63, .045),
+                        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Soft canvas tint gives the frosting a visible surface to sit above.
+   Keep the canvas very light to avoid lowering text contrast. */
+body {
+  background:
+    radial-gradient(700px 470px at 93% 6%, rgba(171, 221, 190, .31), transparent 72%),
+    radial-gradient(670px 530px at 19% 65%, rgba(209, 237, 218, .30), transparent 73%),
+    linear-gradient(155deg, #f8fbf9 4%, #f0f7f2 55%, #f7faf8 100%);
+  background-attachment: fixed;
+}
+
+/* App shell: fixed nav stays opaque enough to work on any page. */
+.sidebar {
+  background: linear-gradient(165deg,
+    rgba(255, 255, 255, .955),
+    rgba(247, 252, 248, .92) 58%,
+    rgba(233, 246, 237, .94));
+  border-right: 1px solid var(--glass-border);
+  box-shadow: 8px 0 34px rgba(25, 72, 63, .050), inset -1px 0 rgba(255,255,255,.77);
+  -webkit-backdrop-filter: blur(17px) saturate(112%);
+  backdrop-filter: blur(17px) saturate(112%);
+}
+.sidebar-brand-wrap {
+  border-bottom-color: rgba(167, 205, 179, .38);
+}
+.nav-link {
+  transition: background .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+.nav-link:hover {
+  background: rgba(225, 242, 230, .80);
+  border-color: rgba(175, 214, 189, .6);
+}
+.nav-link.active {
+  background: linear-gradient(110deg, rgba(214, 238, 222, .92), rgba(235, 248, 238, .93));
+  border-color: rgba(153, 201, 168, .65);
+  box-shadow: 0 3px 13px rgba(35, 104, 67, .075),
+              inset 0 1px rgba(255,255,255,.84);
+}
+.nav-link.active .nav-icon {
+  background: rgba(207, 234, 216, .90);
+}
+.sidebar-promo {
+  background: var(--glass-surface-deep);
+  border-color: rgba(175, 211, 185, .66);
+  box-shadow: 0 9px 24px rgba(25, 72, 63, .070), inset 0 1px rgba(255,255,255,.93);
+  -webkit-backdrop-filter: blur(12px) saturate(110%);
+  backdrop-filter: blur(12px) saturate(110%);
+}
+.sidebar-promo .promo-icon {
+  background: rgba(255, 255, 255, .94);
+}
+.topbar {
+  background: linear-gradient(120deg, rgba(255, 255, 255, .92), rgba(239, 250, 242, .90));
+  border-bottom: 1px solid rgba(170, 207, 181, .53);
+  box-shadow: 0 6px 24px rgba(25, 72, 63, .043), inset 0 1px rgba(255,255,255,.85);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
+}
+.global-search {
+  background: rgba(248, 253, 250, .91);
+  border-color: rgba(183, 215, 192, .75);
+  box-shadow: inset 0 1px rgba(255,255,255,.92);
+}
+.global-search:focus-within {
+  background: rgba(255,255,255,.99);
+}
+.currency-label {
+  background: rgba(226, 243, 230, .93);
+  border: 1px solid rgba(171, 210, 184, .71);
+}
+.profile-button:hover {background: rgba(219, 241, 225, .79);}
+.profile-menu {
+  background: linear-gradient(155deg, rgba(255,255,255,.975), rgba(238,248,241,.957));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 60px rgba(25, 72, 63, .17), inset 0 1px rgba(255,255,255,.99);
+  -webkit-backdrop-filter: blur(15px) saturate(112%);
+  backdrop-filter: blur(15px) saturate(112%);
+}
+.profile-menu a,.profile-menu button {
+  background: transparent;
+}
+.profile-menu a:hover,.profile-menu button:hover {
+  background: rgba(221, 241, 228, .9);
+}
+
+/* Frosted cards: edges, gentle mint tint, and soft diffused elevation.
+   Financial information remains on high-opacity surfaces for legibility. */
+.panel,
+.metric-card:not(.metric-featured),
+.resource-stat,
+.fallback-card {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(114%);
+  backdrop-filter: blur(12px) saturate(114%);
+}
+.panel,
+.resource-stat,
+.metric-card,
+.fallback-card {
+  transition: box-shadow .24s ease, border-color .24s ease, transform .24s ease;
+}
+.panel:hover,
+.resource-stat:hover,
+.metric-card:not(.metric-featured):hover {
+  border-color: rgba(129, 187, 147, .76);
+  box-shadow: var(--glass-shadow-hover);
+}
+.metric-card:not(.metric-featured) {
+  position: relative;
+  overflow: hidden;
+}
+.metric-card:not(.metric-featured)::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 4%, rgba(255,255,255,1) 52%, transparent 96%);
+}
+.metric-card:not(.metric-featured) .metric-icon,
+.resource-stat-icon {
+  background: rgba(225, 243, 231, .95);
+  border: 1px solid rgba(196, 223, 201, .82);
+  box-shadow: inset 0 1px rgba(255,255,255,.91);
+}
+.metric-featured {
+  /* Deep green is deliberate: retain strong contrast on the main balance card. */
+  background: linear-gradient(137deg, #2b826d 0%, #205e50 47%, #19483f 100%);
+  border: 1px solid rgba(255,255,255,.17);
+  box-shadow: 0 18px 37px rgba(24, 78, 61, .20), inset 0 1px rgba(255,255,255,.19);
+}
+.metric-featured:hover {
+  box-shadow: 0 22px 45px rgba(24, 78, 61, .25);
+}
+.metric-featured .metric-icon {
+  background: rgba(235, 253, 242, .20);
+  border: 1px solid rgba(255,255,255,.23);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+.insight-banner,
+.settings-aside-note,
+.report-note {
+  background: var(--glass-surface-deep);
+  border: 1px solid rgba(170, 211, 185, .67);
+  box-shadow: 0 10px 28px rgba(25,72,63,.058), inset 0 1px rgba(255,255,255,.87);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.insight-symbol,
+.wallet-mini-icon,
+.upcoming-icon {
+  background: rgba(255,255,255,.91);
+  border: 1px solid rgba(180, 219, 194, .66);
+  box-shadow: inset 0 1px rgba(255,255,255,.96);
+}
+.quiet-chip {
+  background: rgba(226, 244, 233, .91);
+  border: 1px solid rgba(192, 225, 202, .78);
+  color: #3c654e;
+}
+
+/* Dashboard header: brand-green hero with translucent mint-tinted detail. */
+.dashboard-hero {
+  background:
+    radial-gradient(440px 255px at 89% 10%, rgba(165, 222, 181, .14), transparent 72%),
+    linear-gradient(115deg, #19483f 0%, #236454 49%, #2e8b78 100%);
+  border: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 24px 56px rgba(25,72,63,.21), inset 0 1px rgba(255,255,255,.17);
+}
+.hero-decoration-center,
+.hero-float {
+  background: rgba(228, 251, 237, .21);
+  border: 1px solid rgba(245,255,247,.36);
+  box-shadow: 0 15px 32px rgba(10,56,39,.13), inset 0 1px rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(10px) saturate(115%);
+  backdrop-filter: blur(10px) saturate(115%);
+}
+.button-hero-outline {
+  background: rgba(221, 246, 231, .16);
+  border-color: rgba(243,255,245,.39);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+.button-hero-outline:hover {background: rgba(232,249,236,.23);}
+
+/* Data stays easy to scan: a glass frame, nearly-solid table and form surfaces. */
+.data-panel {
+  overflow: hidden;
+}
+.data-toolbar,
+.table-pagination {
+  background: linear-gradient(130deg, rgba(253,255,253,.79), rgba(234,247,239,.64));
+}
+.table-filter-tabs {background: rgba(249,253,250,.73);}
+.table-search {
+  background: rgba(255,255,255,.96);
+  border-color: rgba(187,216,195,.80);
+}
+.table-filter-tabs button.selected {
+  background: rgba(216, 239, 225, .95);
+  border-color: rgba(167, 208, 183, .79);
+  color: var(--deep);
+}
+.table-scroll {
+  background: rgba(255, 255, 255, .94);
+}
+.data-table thead {
+  background: #eaf5ed;
+}
+.data-table td {
+  border-bottom-color: rgba(212, 229, 215, .81) !important;
+}
+.data-table tbody tr:hover {
+  background: #f0f8f3;
+}
+.table-pagination {
+  border-top-color: rgba(188,216,196,.7);
+}
+.button-quiet,
+.icon-button {
+  background: rgba(253,255,253,.94);
+  border-color: rgba(180,214,189,.76);
+}
+.button-quiet:hover,
+.icon-button:hover {
+  background: #edf7f0;
+}
+.button-primary {
+  background: #2e8b78;
+  box-shadow: 0 9px 22px rgba(32, 109, 85, .19);
+}
+.button-primary:hover {background:#216b5b;}
+
+/* Forms, dropdowns and dialogs: substantial frosting, not see-through fields. */
+.modal-backdrop {
+  background: rgba(20, 54, 37, .52);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.form-modal {
+  background: linear-gradient(155deg, rgba(255,255,255,.980), rgba(242,250,245,.971));
+  border: 1px solid rgba(234,251,238,.92);
+  box-shadow: 0 32px 92px rgba(14,52,33,.29), inset 0 1px rgba(255,255,255,1);
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+  backdrop-filter: blur(16px) saturate(110%);
+}
+.record-form input,
+.record-form select,
+.record-form textarea,
+.settings-form input,
+.settings-form select,
+.settings-form textarea,
+.auth-form .input-wrap,
+.ai-composer textarea {
+  background: rgba(255,255,255,.985);
+  border-color: #cbded1;
+}
+.record-form input:focus,
+.record-form select:focus,
+.record-form textarea:focus,
+.settings-form input:focus,
+.settings-form select:focus,
+.settings-form textarea:focus,
+.auth-form .input-wrap:focus-within {
+  background: #fff;
+  border-color: #72ad89;
+  box-shadow: 0 0 0 3px rgba(46, 139, 120, .11);
+}
+.form-hint,
+.projection-callout {
+  background: rgba(230, 245, 235, .94);
+  border: 1px solid rgba(187, 219, 196, .62);
+}
+
+/* Insights, budgets, health, future simulator and settings. */
+.projection-result,
+.settings-aside-card,
+.health-hero,
+.simulator-controls {
+  background: var(--glass-surface-light);
+}
+.projection-result {
+  box-shadow: var(--glass-shadow);
+}
+.settings-theme {
+  background: rgba(239, 248, 242, .94);
+  border-color: rgba(180,212,190,.72);
+}
+.health-factor,
+.prompt-grid button {
+  background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(235,247,239,.90));
+  border-color: rgba(174,212,185,.69);
+}
+.prompt-grid button:hover {
+  background: rgba(229,246,234,.96);
+  border-color: #a8cbb5;
+}
+.ai-chat-header,
+.ai-composer {
+  background: linear-gradient(125deg, rgba(253,255,253,.94), rgba(235,247,238,.87));
+  border-color: rgba(188,217,196,.75);
+}
+.chat-message.assistant .chat-bubble {
+  background: rgba(246,252,248,.97);
+  border-color: #d8e8dc;
+}
+.chat-message.user .chat-bubble {
+  background: #e3f3e9;
+  border-color: #bcdac6;
+}
+.ai-disclaimer {
+  background: rgba(229, 244, 234, .95);
+  border: 1px solid rgba(182, 217, 193, .7);
+}
+.thread-item.selected {background: rgba(222,242,229,.94);}
+
+/* Auth: glass reading surface against the existing light canvas;
+   the brand-green marketing panel remains fully readable. */
+.auth-page {
+  background:
+    radial-gradient(490px 340px at 87% 12%, rgba(197,233,210,.42), transparent 83%),
+    linear-gradient(150deg, #f9fcfa, #edf7f0);
+}
+.auth-side {background:linear-gradient(145deg,#19483f,#256d5b 73%,#2e8b78);}
+.auth-benefit-card {
+  background: linear-gradient(135deg, rgba(229,249,235,.22), rgba(207,238,218,.16));
+  border: 1px solid rgba(240,255,245,.30);
+  box-shadow: 0 18px 45px rgba(6,47,29,.12), inset 0 1px rgba(255,255,255,.21);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.auth-card {
+  border: 1px solid rgba(194,221,201,.67);
+  border-radius: 26px;
+  padding: clamp(24px,3.5vw,40px);
+  background: linear-gradient(145deg, rgba(255,255,255,.964), rgba(240,250,244,.94));
+  box-shadow: 0 20px 65px rgba(25,72,63,.10), inset 0 1px rgba(255,255,255,.96);
+  -webkit-backdrop-filter: blur(15px) saturate(110%);
+  backdrop-filter: blur(15px) saturate(110%);
+}
+.auth-card .input-wrap {box-shadow: inset 0 1px rgba(255,255,255,.93);}
+.auth-topline {color:#426a52;}
+.auth-subtitle,.auth-note {color:#526b5b;}
+.fallback-page {
+  background: radial-gradient(700px 390px at 15% 10%, #dcefe3, transparent 68%), #f7faf8;
+}
+
+/* Accessible fallback for browsers without backdrop filtering. Visual design
+   stays complete because every glass surface has a substantial opaque tint. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sidebar,.topbar,.profile-menu,.panel,.metric-card:not(.metric-featured),
+  .resource-stat,.sidebar-promo,.insight-banner,.settings-aside-note,
+  .form-modal,.auth-card,.fallback-card {
+    background: #f7fbf8;
+  }
+  .modal-backdrop {background:rgba(20,54,37,.67);}
+  .auth-benefit-card {background:rgba(235,255,240,.24);}
+}
+
+/* Print and user accessibility preferences take priority over effects. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .sidebar,.topbar,.profile-menu,.panel,.metric-card:not(.metric-featured),
+  .resource-stat,.sidebar-promo,.insight-banner,.settings-aside-note,
+  .form-modal,.auth-card,.fallback-card {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .data-table thead {background:#e9f4ed;}
+  .modal-backdrop {
+    background:rgba(17,48,34,.74);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .button-hero-outline {background:rgba(16,65,47,.75);}
+}
+@media (max-width: 700px) {
+  body {background-attachment: scroll;}
+  .topbar,.sidebar {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .panel,.metric-card:not(.metric-featured),.resource-stat,
+  .auth-card,.sidebar-promo {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .auth-card {
+    padding: 24px;
+    border-radius: 21px;
+  }
+}
+@media print {
+  body,.sidebar,.topbar,.auth-page {background:#fff!important;}
+  .panel,.resource-stat,.metric-card,.form-modal,.auth-card,.fallback-card {
+    background:#fff!important;
+    border: 1px solid #dce8df!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .dashboard-hero,.metric-featured {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust:exact;
+  }
+}
