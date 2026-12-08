@@ -1,245 +1,1740 @@
-# MoneyNest — Complete Premium Project + Demo Account
+# MoneyNest
 
-## Latest update: animated split authentication
+<p align="center">
+  <img src="https://img.shields.io/badge/MoneyNest-Personal%20Finance%20Platform-165C46?style=for-the-badge" alt="MoneyNest">
+  <img src="https://img.shields.io/badge/Next.js-16-111111?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React-19-149EAF?style=for-the-badge&logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/PostgreSQL-Ready-4169A1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+</p>
 
-Login and Sign Up now use a two-sided, diagonal-sliding card inspired by the
-latest supplied video, with green circuit-trace details. Forgot Password and
-Reset Password use the same accessible style. The authentication routes now
-share a persistent layout so the welcome panel moves during navigation.
+<p align="center">
+  <b>A Full-Stack Personal Finance Management Application</b>
+</p>
 
-The original forest-green, mint and white brand colors are retained. No
-finance features or demo data were removed. See `AUTH_REFERENCE_UPDATE.md`.
+<p align="center">
+  MoneyNest helps people keep track of income, expenses, wallets, budgets, savings goals,
+  bills, and financial plans in one place. The project combines a responsive web interface
+  with a Python backend, a relational database, and practical reporting tools.
+</p>
 
-
-**Start here: [START_HERE.md](START_HERE.md)**. The complete project now includes an already-populated local SQLite demo account (`durgam@gmail.com` / `12345678`) with fictional data across all finance features. The bundled database is **local development only** and must not be deployed to production.
-
----
-
-# MoneyNest — Video-Inspired Studio Dashboard Edition
-
-This release keeps the **previous MoneyNest Premium Tinted Glass** application and its
-green, mint, white, and deep-green branding. The editorial landing-page experiment is
-**not** part of this build. The supplied short dashboard reference video guided a
-targeted redesign of the authenticated MoneyNest workspace, not a copy of the video's
-different brand or business data.
-
-## Premium authentication studio (latest)
-
-The sign-in, registration, forgot-password, and reset-password screens now use a
-dedicated visual system (`Frontend/src/app/auth-studio.css` and
-`Frontend/src/components/AuthForm.tsx`). This restores the **video-inspired MoneyNest**
-workspace as the base and keeps its original forest-green, sea-green, mint, and
-warm-white palette.
-
-- **Login:** a tinted finance illustration with clearly labelled example numbers,
-  stronger typography, spacious fields, password visibility, and a prominent
-  forgot-password link.
-- **Register:** a three-step setup roadmap, account creation progress indicator,
-  name/email/password fields, and readable password guidance.
-- **Forgot password:** a secure-access illustration, privacy-conscious instructions,
-  a meaningful success state, and a way to try another email.
-- **Reset password:** a matching experience with two password fields, optional token
-  entry, mismatch validation, and a sign-in action after success.
-- **Quality:** mobile-first adaptations, focus indicators, contrast improvements,
-  reduced-motion support, and no horizontal overflow in tested narrow viewports.
-
-The real authentication endpoints, cookie-based session handling, and redirects are
-preserved. Account recovery email delivery requires backend SMTP configuration.
-See `AUTH_STUDIO_CHANGELOG.md` for the changed files and validation notes.
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#features">Features</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#api-overview">API</a> •
+  <a href="#project-structure">Structure</a> •
+  <a href="#roadmap">Roadmap</a>
+</p>
 
 ---
 
-## What's new in this edition
+## Overview
 
-- **Workspace frame:** floating deep-green sidebar, warm mint-white canvas, softly
-  tinted, rounded panels, accessible active navigation, and refined pill actions.
-- **Dashboard:** an emerald summary module with a **real computed savings rate**
-  displayed as a progress ring, financial details from `/dashboard`, an interactive
-  week strip, and upcoming bill reminders from the existing API.
-- **Analytics:** actual income-vs-expense bars for the last **3 or 6 months**,
-  a category-distribution ring, improved summary tiles, and the existing categories.
-- **Wallets:** largest-wallet share and horizontal balance-distribution bars based on
-  recorded wallets; negative balances are excluded from the *distribution only*.
-- **Design system:** consistent green-tinted, nearly opaque frosted surfaces,
-  larger radii, stronger text contrast, tabular financial amounts, and
-  low-key ease-out feedback on hover and state changes.
-- **Accessible layouts:** narrow-device fallbacks, keyboard-focus indicators,
-  reduced-motion and reduced-transparency treatments; the designs were visually
-  checked in static browser previews at widths of 320, 390, 768, 1024, and 1440 px.
+**MoneyNest** is a full-stack personal finance management application built to make daily financial records easier to maintain and understand.
 
-**No fake finance data is inserted into the application.** Financial figures and
-charts load from a signed-in user's existing FastAPI endpoints. Any separate visual-QA
-screenshots show illustrative sample records and should not be confused with a live
-authenticated run.
+Instead of relying on separate spreadsheets, notes, and budgeting tools, users can manage their financial activity through one account. MoneyNest connects transactions with wallets, budgets, savings goals, obligations, and reports so changes in one area are reflected throughout the application.
 
-### Validation
-- **18 backend API tests passed**.
-- **TS/TSX source syntax** and CSS parsed cleanly.
-- Visual QA static preview: no page-level horizontal overflow at the widths above.
-- **Full Next.js build/type checking was not completed**, because npm package downloads
-  failed in the offline environment (`EAI_AGAIN`). Run `npm ci`, `npm run lint`,
-  and `npm run build` in the `MoneyNest/Frontend` directory on an online machine
-  before production deployment.
-- The frontend has not undergone a complete authenticated end-to-end browser test.
+The application is built with:
 
-The new frontend styling is in `Frontend/src/app/studio-dashboard.css`, loaded last.
-See `UI_VIDEO_REFERENCE_CHANGELOG.md` for a detailed, file-oriented breakdown.
+- **Next.js 16, React 19, and TypeScript** for the frontend.
+- **Python and FastAPI** for the backend REST API.
+- **SQLAlchemy** for relational data models and database access.
+- **SQLite** for local development and **PostgreSQL** for production deployment.
+
+The project was developed as an academic software engineering application, with attention to readable interfaces, separated frontend/backend responsibilities, and testable financial operations.
 
 ---
 
-# MoneyNest — Premium Finance Workspace
+## Why MoneyNest?
 
-A personal-finance workspace with a premium, responsive **white, sea-green, mint and deep-green** interface. Built with **Next.js 16 / React 19** and **FastAPI / SQLAlchemy**. The existing color combination is preserved.
+Personal finance tracking becomes harder when information is scattered:
 
-## Tinted glassmorphism edition (latest)
+1. Daily expenses are recorded inconsistently.
+2. Account balances are checked in different places.
+3. Budget limits are forgotten during the month.
+4. Savings goals have no clear progress record.
+5. Recurring subscriptions and bills are overlooked.
+6. Loans and repayments are difficult to follow.
+7. Monthly financial reports require manual calculations.
 
-This edition adds **subtly frosted, mint-tinted glass surfaces** to the existing premium
-MoneyNest interface. The original palette is unchanged: deep green `#19483f`,
-sea green `#2e8b78`, mint and white. It does **not** use see-through/clear
-glass as a main container background.
+MoneyNest brings these activities together without making the user navigate multiple unrelated applications.
 
-- **Navigation**: tinted sidebar, sticky header, selected navigation items and account menu.
-- **Dashboard**: mint-white frosted cards, soft highlight borders and refined green balance card; the hero retains its dark-green contrast.
-- **Financial pages**: matching summary cards and data-panel frames. Data tables, money values, inputs and labels remain nearly opaque and high contrast.
-- **Forms and dialogs**: softly frosted dialog shell; solid reading surfaces for fields.
-- **NestAI, analytics, simulator, settings and authentication**: consistent selective glass treatment.
-- **Accessibility and performance**: `backdrop-filter` fallback, reduced-transparency/high-contrast overrides, smaller blur radii on mobile and solid print output.
+### The idea
 
-Glass design tokens and overrides live in `Frontend/src/app/tinted-glass.css`,
-loaded **after** `globals.css`, `premium.css`, and `readability.css` by
-`Frontend/src/app/layout.tsx`. See `UI_TINTED_GLASS_CHANGELOG.md` for details.
-
-## Premium typography and readability update
-
-The design keeps MoneyNest's existing **deep-green, sea-green, mint, and white** colors. This release further refines the interface for professional readability:
-
-- Consistent Manrope headings and DM Sans body text, with system-font fallbacks.
-- Clearer page headings, section headings, supporting descriptions, table labels, form fields, and financial KPIs.
-- Darker green-neutral secondary text for contrast, with more legible placeholders and helper text.
-- Tabular-number formatting and right-aligned monetary columns in finance tables.
-- More readable authentication, settings, analytics, simulator and NestAI screens.
-- Improved keyboard-focus visibility, reduced-motion support, and narrow-screen layouts.
-
-The frontend loads its styles in this order: `src/app/globals.css`, `src/app/premium.css`, `src/app/readability.css`, then `src/app/tinted-glass.css`. Typography remains in `readability.css`, while frosted surfaces and fallbacks are in `tinted-glass.css`. The original brand variables remain unchanged.
-
-## Included modules
-
-| Module | Main workflows |
-| --- | --- |
-| Dashboard | Tracked balances, six-month cash flow, recent transactions, upcoming due dates, budgets and goals |
-| Transactions | Create / edit / delete income, expenses and inter-wallet transfers, filter, search, CSV export |
-| Wallets | Multi-wallet management and balances derived from transaction history |
-| Budgets | Monthly category limits, actual spending and remaining budget |
-| Savings goals | Targets, dates, contributions and progress |
-| Money calendar | Financial events, amounts, dates and statuses |
-| Loans & debts | Borrowed/lent balances, repayments and optional wallet movements |
-| Subscriptions | Recurring bill schedules, status and billing cycles |
-| NestAI | Saved chat history, local contextual guidance, optional OpenAI-powered answers |
-| Financial health | Educational 90-day activity indicator with actionable tracking suggestions |
-| Future simulator | Adjustable income, expenses, duration and *hypothetical* annual-growth scenarios |
-| Analytics & reports | All-time category breakdown, net cash flow and printable reports |
-| Settings | Personal preferences, currency selection before entering records, change password |
-
-### Requirements
-- Node.js 20.9 or later (Node 22 LTS recommended), npm
-- Python 3.11 or later
-- Local SQLite for development; PostgreSQL required for production
-- SMTP credentials for production password reset by email (optional during development)
-- An OpenAI API key only if you want model-powered NestAI responses
-
-## Run locally (Windows PowerShell)
-
-From the extracted `MoneyNest` directory, open **two terminals**.
-
-**Terminal 1 — FastAPI backend**
-
-```powershell
-cd Backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-python -m uvicorn app.main:app --reload --port 8000
+```text
+                         USER
+                          |
+            +-------------+-------------+
+            |                           |
+            v                           v
+      DAILY TRACKING               FINANCIAL PLANNING
+            |                           |
+      +-----+------+              +-----+------+
+      |            |              |            |
+  Transactions   Wallets        Budgets    Savings Goals
+      |            |              |            |
+      +------------+--------------+------------+
+                          |
+                          v
+                  MONEYNEST BACKEND
+                          |
+                          v
+                 USER FINANCIAL DATA
+                          |
+            +-------------+-------------+
+            |             |             |
+            v             v             v
+         Dashboard     Analytics     Financial Health
+                          |
+                          v
+                    Future Planning
 ```
 
-**Terminal 2 — Next.js frontend**
+The aim is straightforward: give users a more useful picture of their money so they can make better-informed everyday decisions.
 
-```powershell
+---
+
+# Features
+
+## 1. User Registration
+
+New users can create their own MoneyNest account.
+
+### Registration details
+
+- Full name
+- Email address
+- Password
+
+The backend checks the submitted information before creating the account. Passwords are stored as salted hashes rather than plaintext.
+
+### Registration flow
+
+```text
+Registration Form
+       |
+       v
+POST /api/v1/auth/register
+       |
+       v
+Validate Name, Email and Password
+       |
+       v
+Check for Existing Account
+       |
+       v
+Hash Password and Create User
+       |
+       v
+Start Authenticated Session
+       |
+       v
+MoneyNest Dashboard
+```
+
+---
+
+## 2. Login and Account Sessions
+
+Registered users can sign in using their email and password.
+
+### Includes
+
+- Email/password authentication
+- Server-side credential verification
+- Signed session cookies
+- Protected finance endpoints
+- Logout and session invalidation
+- Password change support
+
+The browser accesses the API through the Next.js same-origin backend proxy. Session cookies are marked `HttpOnly`, so frontend JavaScript does not need to store authentication tokens in local storage.
+
+### Authentication flow
+
+```text
+Email + Password
+       |
+       v
+POST /api/v1/auth/login
+       |
+       v
+FastAPI Validates Credentials
+       |
+       v
+Signed Session Cookie Set
+       |
+       v
+Browser Loads /dashboard
+       |
+       v
+Authenticated API Requests
+```
+
+---
+
+## 3. Forgot and Reset Password
+
+MoneyNest includes an account recovery workflow.
+
+### Current implementation
+
+- Users request a reset using their email address.
+- The backend generates a time-limited reset token.
+- The token is stored as a hash.
+- A valid reset token allows the password to be updated.
+- An existing session is invalidated after a password change.
+
+**Important:** Sending reset links by email requires SMTP configuration. Without SMTP, the system should not be presented as a fully configured email recovery service.
+
+---
+
+## 4. Dashboard
+
+The dashboard provides an overview of the user's financial position.
+
+### Includes
+
+- Combined wallet balance
+- Income and expenses for the current month
+- Recent transactions
+- Savings and budget summaries
+- Upcoming calendar items
+- Cash-flow history and visual indicators
+
+The dashboard retrieves its calculations from the backend. Its financial figures are based on the records stored for the signed-in user.
+
+---
+
+## 5. Transactions
+
+Transactions are the core of the financial record system.
+
+### Users can
+
+- Add income and expense entries.
+- Record transfers between wallets.
+- Assign a category and transaction date.
+- Add notes and descriptions.
+- View and manage recorded transactions.
+
+### Transaction information
+
+```text
+Transaction
+├── Description
+├── Type (income / expense / transfer)
+├── Amount
+├── Category
+├── Source Wallet
+├── Destination Wallet (for transfers)
+├── Date
+└── Notes
+```
+
+Wallet balances take recorded income, expenses, and transfers into account.
+
+---
+
+## 6. Wallets
+
+The wallet module keeps different money sources together.
+
+### Supported wallet categories
+
+- Bank accounts
+- Mobile wallets
+- Cash
+- Cards
+- Other accounts
+
+### Includes
+
+- Wallet name and institution
+- Currency
+- Opening balance
+- Calculated current balance
+- Account distribution information
+
+Wallet values are computed from the opening balance and related financial transactions rather than being maintained as unrelated figures.
+
+---
+
+## 7. Budgets
+
+Budgets help users control category-level spending.
+
+### Users can
+
+- Create monthly category budgets.
+- Set a spending limit.
+- Compare the limit against recorded expenses.
+- Review the amount spent and remaining.
+- Edit or remove budget records.
+
+### Budget calculation
+
+```text
+Monthly Budget Limit
+          |
+          v
+Expenses in Matching Category + Month
+          |
+          v
+Amount Spent
+          |
+          v
+Remaining Budget = Limit - Spent
+```
+
+The budget calculations use transactions belonging to the current account.
+
+---
+
+## 8. Savings Goals
+
+The savings goals module gives longer-term plans measurable targets.
+
+### Users can
+
+- Create a goal with a target amount.
+- Record an initial saved amount.
+- Set an optional target date.
+- Add contributions as savings increase.
+- Review progress toward completion.
+
+### Example
+
+```text
+Savings Goal
+├── Goal: Emergency Fund
+├── Target Amount
+├── Current Amount
+├── Target Date
+└── Completion Progress
+```
+
+Savings contributions are handled through a dedicated backend action.
+
+---
+
+## 9. Money Calendar
+
+The calendar provides one place for upcoming financial events.
+
+### Includes
+
+- Payment and bill-related entries
+- Due dates
+- Associated amounts
+- Status tracking
+- Optional notes
+
+MoneyNest can display upcoming records alongside other financial activity, helping users see what may need attention soon.
+
+---
+
+## 10. Loans and Debts
+
+The loans and debts module tracks amounts that have been borrowed or lent.
+
+### Includes
+
+- Borrowed and lent records
+- Principal amount
+- Outstanding balance
+- Interest-rate information
+- Due dates
+- Repayment status
+- Recorded repayment actions
+
+Repayments are processed by the backend rather than treated as unvalidated edits to displayed balances.
+
+---
+
+## 11. Subscriptions
+
+Subscriptions help users organize recurring financial commitments.
+
+### Users can record
+
+- Service or subscription name
+- Cost
+- Billing cycle
+- Relevant dates
+- Subscription status
+
+The module supports records for active, paused, and cancelled subscriptions. It is a tracking feature, **not** a payment processing or automatic cancellation service.
+
+---
+
+## 12. Analytics and Reports
+
+MoneyNest provides reporting views built from a user's financial records.
+
+### Includes
+
+- Income and expense summaries
+- Spending distribution by category
+- Cash-flow trends
+- Savings-related totals
+- Visual comparisons and reporting views
+
+### Data flow
+
+```text
+Recorded Transactions
+         |
+         v
+   FastAPI Analytics
+         |
+         +--> Total Income
+         +--> Total Expenses
+         +--> Category Breakdown
+         +--> Cash-Flow Summary
+         |
+         v
+   Next.js Analytics UI
+```
+
+Reports are intended to make patterns easier to spot, not to replace accounting statements.
+
+---
+
+## 13. Financial Health
+
+The Financial Health page calculates an informational indicator based on recorded financial activity.
+
+It considers recent income and expenses, available wallet balances, and debt-related information.
+
+**Note:** This indicator is a project-specific planning measure. It is not a credit score, a regulated financial rating, or a guarantee of financial stability.
+
+---
+
+## 14. Future Simulator
+
+The Future Simulator explores hypothetical financial scenarios.
+
+### Adjustable inputs
+
+- Monthly income
+- Monthly expenses
+- Current savings
+- Time horizon
+- Hypothetical annual growth rate
+
+The simulator uses the account's available data as a starting point and lets the user change assumptions.
+
+### Example workflow
+
+```text
+Current Income + Expenses + Savings
+                   |
+                   v
+              User Adjusts
+               Assumptions
+                   |
+                   v
+           Projection Calculation
+                   |
+                   v
+         Illustrative Future Balance
+```
+
+These are **scenarios**, not investment-return predictions. Actual results can differ because of inflation, taxes, irregular income, fees, and changing market conditions.
+
+---
+
+## 15. NestAI
+
+NestAI is the application's conversational finance assistant.
+
+### Includes
+
+- Questions about recorded financial activity
+- Spending and savings-related guidance
+- Saved conversation history
+- Follow-up messages within conversations
+- Deleting stored conversations
+
+NestAI can use local, data-grounded responses. When an external OpenAI API key is configured, the application can also request model-generated responses.
+
+External AI usage may incur API charges. Users should not treat the assistant's replies as professional financial advice.
+
+---
+
+## 16. Settings
+
+The settings page provides account-level preferences.
+
+### Currently supported
+
+- Full name
+- Account currency (`BDT`, `USD`, `EUR`)
+- Language preference (`English`, `বাংলা`)
+- Password management
+
+MoneyNest applies backend validation to settings changes, including safeguards around changes that could conflict with existing financial records.
+
+---
+
+# Technology Stack
+
+## Frontend
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js 16 | Web framework and application routing |
+| React 19 | Interactive user interface |
+| TypeScript | Type-checked frontend code |
+| CSS | Responsive layouts and component styling |
+| Next.js rewrites | Same-origin proxy to the backend |
+
+## Backend
+
+| Technology | Purpose |
+| --- | --- |
+| Python | Backend programming language |
+| FastAPI | REST API framework |
+| Uvicorn | ASGI application server |
+| Pydantic | Request validation |
+| SQLAlchemy 2 | ORM and relational database access |
+| psycopg | PostgreSQL connectivity |
+| python-dotenv | Environment configuration |
+
+## Data, Security and Testing
+
+| Technology | Purpose |
+| --- | --- |
+| SQLite | Local development database |
+| PostgreSQL | Production database option |
+| PBKDF2-SHA256 | Password hashing |
+| Signed session cookies | Authenticated browser sessions |
+| pytest | Automated backend tests |
+| FastAPI TestClient / httpx | API test requests |
+| OpenAI API | Optional external NestAI responses |
+| SMTP | Optional password-reset email delivery |
+
+---
+
+# Architecture
+
+MoneyNest follows a separated frontend, backend, and database architecture.
+
+```text
++--------------------------------------------------+
+|                     USER                         |
+|             Desktop / Mobile Browser             |
++-------------------------+------------------------+
+                          |
+                          v
++--------------------------------------------------+
+|              NEXT.JS + REACT FRONTEND            |
+|                                                  |
+|   Authentication      Dashboard                  |
+|   Transactions        Wallets                    |
+|   Budgets             Savings Goals              |
+|   Calendar            Loans & Debts              |
+|   Subscriptions       Analytics                  |
+|   Financial Health    Future Simulator           |
+|   NestAI              Settings                   |
++-------------------------+------------------------+
+                          |
+                   HTTPS / REST
+                          |
+                /backend/api/v1/*
+                          |
+                          v
++--------------------------------------------------+
+|                     FASTAPI                      |
+|                                                  |
+|   Authentication & Session Validation            |
+|   Input Validation                               |
+|   Finance Record Operations                     |
+|   Wallet and Budget Calculations                 |
+|   Dashboard and Analytics Endpoints              |
+|   AI Conversation Endpoints                      |
++-------------------------+------------------------+
+                          |
+                          v
++--------------------------------------------------+
+|                   SQLALCHEMY                     |
+|              ORM / Database Access               |
++-------------------------+------------------------+
+                          |
+                          v
++--------------------------------------------------+
+|               RELATIONAL DATABASE                |
+|                                                  |
+|        SQLite (local development)                |
+|        PostgreSQL (production)                    |
++--------------------------------------------------+
+```
+
+## Request lifecycle
+
+```text
+User Action
+    |
+    v
+React Component
+    |
+    v
+Frontend API Helper
+    |
+    v
+Next.js /backend Proxy
+    |
+    v
+FastAPI Route
+    |
+    +--> Validate Session
+    +--> Validate Request
+    +--> Apply User-Specific Query
+    |
+    v
+SQLAlchemy Transaction / Query
+    |
+    v
+JSON Response
+    |
+    v
+Updated User Interface
+```
+
+The frontend does not connect directly to the database. Data validation and access controls are handled on the backend.
+
+---
+
+# Project Structure
+
+```text
+MoneyNest/
+|
+|-- Backend/
+|   |-- app/
+|   |   |-- database.py
+|   |   |-- main.py
+|   |   |-- models.py
+|   |   |-- schemas.py
+|   |   `-- security.py
+|   |
+|   |-- migrations/
+|   |-- tests/
+|   |   `-- test_api.py
+|   |-- requirements.txt
+|   |-- requirements-dev.txt
+|   |-- seed_demo.py
+|   |-- verify_demo.py
+|   `-- .env.example
+|
+|-- Frontend/
+|   |-- src/
+|   |   |-- app/
+|   |   |   |-- (auth)/
+|   |   |   |   |-- login/
+|   |   |   |   |-- register/
+|   |   |   |   |-- forgot-password/
+|   |   |   |   `-- reset-password/
+|   |   |   |
+|   |   |   |-- (workspace)/
+|   |   |   |   |-- dashboard/
+|   |   |   |   |-- transactions/
+|   |   |   |   |-- wallets/
+|   |   |   |   |-- budgets/
+|   |   |   |   |-- savings-goals/
+|   |   |   |   |-- calendar/
+|   |   |   |   |-- loans-debts/
+|   |   |   |   |-- subscriptions/
+|   |   |   |   |-- analytics/
+|   |   |   |   |-- financial-health/
+|   |   |   |   |-- future-simulator/
+|   |   |   |   |-- nest-ai/
+|   |   |   |   `-- settings/
+|   |   |   |
+|   |   |   |-- circuit-auth.css
+|   |   |   |-- globals.css
+|   |   |   `-- layout.tsx
+|   |   |
+|   |   |-- components/
+|   |   |   |-- AuthForm.tsx
+|   |   |   |-- DashboardPage.tsx
+|   |   |   |-- InsightPages.tsx
+|   |   |   |-- NestAIPage.tsx
+|   |   |   |-- ResourcePage.tsx
+|   |   |   |-- SettingsPage.tsx
+|   |   |   |-- Sidebar.tsx
+|   |   |   `-- Topbar.tsx
+|   |   |
+|   |   `-- lib/
+|   |       |-- api.ts
+|   |       |-- CurrencyContext.tsx
+|   |       `-- utils.ts
+|   |
+|   |-- next.config.ts
+|   |-- package.json
+|   |-- package-lock.json
+|   `-- .env.example
+|
+|-- START_WINDOWS.bat
+|-- START_MAC_LINUX.sh
+|-- START_HERE.md
+|-- .gitignore
+`-- README.md
+```
+
+Local virtual environments, installed dependencies, build output, and database files are intentionally excluded from Git.
+
+---
+
+# Frontend Architecture
+
+The frontend is located in:
+
+```text
+Frontend/
+```
+
+Its application source code is in:
+
+```text
+Frontend/src/
+```
+
+## Next.js Routes
+
+The `src/app/` directory defines the application's routes.
+
+The authenticated workspace includes dashboard, transaction, wallet, budget, savings, subscription, reporting, and settings pages.
+
+Authentication routes are grouped under:
+
+```text
+Frontend/src/app/(auth)/
+```
+
+The shared authentication layout maintains the animated transition between login and registration.
+
+## React Components
+
+| File | Responsibility |
+| --- | --- |
+| `AuthForm.tsx` | Registration, login, password recovery and reset forms |
+| `DashboardPage.tsx` | Main financial overview |
+| `ResourcePage.tsx` | Shared interface for several finance record modules |
+| `InsightPages.tsx` | Analytics, financial health, and future simulation |
+| `NestAIPage.tsx` | AI assistant interface and conversations |
+| `SettingsPage.tsx` | Profile and application preferences |
+| `Sidebar.tsx` | Workspace navigation |
+| `Topbar.tsx` | Workspace header |
+
+## API Client
+
+The frontend's API helper is:
+
+```text
+Frontend/src/lib/api.ts
+```
+
+It calls the API using a same-origin path:
+
+```text
+/backend/api/v1
+```
+
+The Next.js rewrite configuration in `Frontend/next.config.ts` forwards these requests to the configured FastAPI server.
+
+---
+
+# Backend Architecture
+
+The backend is located in:
+
+```text
+Backend/
+```
+
+Core modules:
+
+| File | Responsibility |
+| --- | --- |
+| `app/main.py` | FastAPI application, routes, and finance operations |
+| `app/models.py` | SQLAlchemy database models |
+| `app/schemas.py` | Pydantic request validation |
+| `app/security.py` | Password handling and session authentication |
+| `app/database.py` | Database engine and session configuration |
+| `seed_demo.py` | Creates local fictional demo data |
+| `verify_demo.py` | Checks a seeded demo account and API endpoints |
+| `tests/test_api.py` | API regression tests |
+
+## Backend request flow
+
+```text
+HTTP Request
+      |
+      v
+FastAPI Endpoint
+      |
+      v
+Authentication / Authorization
+      |
+      v
+Input Validation
+      |
+      v
+Business Logic
+      |
+      v
+SQLAlchemy Model / Query
+      |
+      v
+Database
+      |
+      v
+HTTP Response
+```
+
+The backend enforces user ownership when reading and modifying protected finance records.
+
+---
+
+# Database
+
+MoneyNest stores financial information in relational tables.
+
+## Main tables
+
+| Table | Stores |
+| --- | --- |
+| `users` | Account information and authentication fields |
+| `wallets` | Account and wallet details |
+| `transactions` | Income, expense, and transfer records |
+| `budgets` | Budget limits and categories |
+| `savings_goals` | Savings targets and recorded progress |
+| `calendar_events` | Financial calendar items |
+| `loans` | Borrowing, lending, and repayment information |
+| `subscriptions` | Recurring services and billing information |
+| `ai_conversations` | NestAI conversation metadata |
+| `ai_messages` | Messages within saved conversations |
+
+## Local database
+
+The local SQLite file is created under:
+
+```text
+Backend/moneynest.db
+```
+
+It is excluded from Git by `.gitignore`. A new local database can be initialized when the backend starts and populated with the demo seed script.
+
+## Production database
+
+For a live deployment, use PostgreSQL and provide its connection string through `DATABASE_URL`.
+
+Do not use an ephemeral cloud filesystem as the only location for real financial records. Apply appropriate backup, retention, and database migration procedures before handling production data.
+
+---
+
+# Authentication & Security
+
+MoneyNest uses password hashing and server-managed signed sessions.
+
+## Login flow
+
+```text
+User Logs In
+      |
+      v
+POST /api/v1/auth/login
+      |
+      v
+Check Email and Password
+      |
+      v
+Verify Password Hash
+      |
+      v
+Set Signed HttpOnly Cookie
+      |
+      v
+Authenticated Session
+      |
+      v
+Access User-Owned Resources
+```
+
+## Security measures in the codebase
+
+- Passwords are hashed using PBKDF2-SHA256 with per-password salts.
+- Session data is signed with a server-side secret.
+- Authentication cookies are `HttpOnly`.
+- Production settings require secure cookies and a strong secret.
+- Protected database queries are scoped to the authenticated user.
+- API inputs are validated on the backend.
+- Password reset tokens are stored as hashes and expire.
+- Sensitive configuration is read from environment variables.
+
+### Production security checklist
+
+Before a public deployment:
+
+- [ ] Set `APP_ENV=production`.
+- [ ] Configure a unique, high-entropy `JWT_SECRET`.
+- [ ] Enable HTTPS and secure cookies.
+- [ ] Use a persistent PostgreSQL database.
+- [ ] Set `FRONTEND_ORIGINS` to the real frontend domain.
+- [ ] Configure and test a secure password-reset email provider.
+- [ ] Keep secrets and the local demo database out of the repository.
+- [ ] Review logging, database access, rate limits, and backups.
+- [ ] Complete deployment and browser-level security testing.
+
+**Do not publish the local seeded demo account as a real financial account.**
+
+---
+
+# Required Software
+
+Install the following before running the project.
+
+## 1. Git
+
+Download: https://git-scm.com/
+
+Verify:
+
+```bash
+git --version
+```
+
+## 2. Python
+
+**Python 3.13 (64-bit)** is recommended for Windows development with the dependency versions currently used in this project.
+
+Check the installed versions:
+
+```bat
+py -0p
+```
+
+Verify Python 3.13:
+
+```bat
+py -3.13 --version
+```
+
+Using Python 3.14 may trigger native package compilation issues with some of the project's pinned dependencies.
+
+## 3. Node.js and npm
+
+Install Node.js 22 from:
+
+https://nodejs.org/
+
+Verify:
+
+```bash
+node --version
+npm --version
+```
+
+## 4. Editor
+
+Recommended: **Visual Studio Code**
+
+https://code.visualstudio.com/
+
+Useful extensions:
+
+- Python
+- Pylance
+- ESLint
+- GitLens (optional)
+
+## 5. Database
+
+SQLite works locally without a separate database server.
+
+PostgreSQL is needed for the project's production database configuration.
+
+---
+
+# Installation
+
+## Step 1 - Clone the Repository
+
+```bash
+git clone https://github.com/durgam-44/MoneyNest.git
+cd MoneyNest
+```
+
+Ensure the cloned project contains the `Backend` and `Frontend` directories.
+
+---
+
+## Step 2 - Quick Start on Windows
+
+From the project root, run:
+
+```bat
+START_WINDOWS.bat
+```
+
+The startup script prepares the Python environment, installs backend and frontend dependencies, and starts the local servers.
+
+**Do not copy `Backend/.venv` or `Frontend/node_modules` from another computer.** Each computer should install its own environment and dependencies.
+
+If you prefer to run the services manually, use the following steps.
+
+---
+
+## Step 3 - Configure the Backend (Windows CMD)
+
+From the project root:
+
+```bat
+cd Backend
+```
+
+Create a virtual environment using Python 3.13:
+
+```bat
+py -3.13 -m venv .venv
+```
+
+Upgrade pip:
+
+```bat
+.venv\Scripts\python.exe -m pip install --upgrade pip
+```
+
+Install backend dependencies:
+
+```bat
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Create local environment settings:
+
+```bat
+copy .env.example .env
+```
+
+Start FastAPI:
+
+```bat
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+The backend will be available at:
+
+```text
+http://localhost:8000
+```
+
+Health-check endpoint:
+
+```text
+http://localhost:8000/health
+```
+
+Leave this terminal running.
+
+---
+
+## Step 4 - Configure the Frontend
+
+Open **a second terminal** in the main MoneyNest project directory.
+
+```bat
 cd Frontend
-Copy-Item .env.example .env.local
+```
+
+Create the local frontend configuration:
+
+```bat
+copy .env.example .env.local
+```
+
+Install JavaScript dependencies:
+
+```bat
 npm ci
+```
+
+Start Next.js:
+
+```bat
 npm run dev
 ```
 
-Visit **http://localhost:3000**. Register your account, then add wallets and transactions. The API health check is **http://localhost:8000/health**.
+Open the application:
 
-For macOS/Linux, replace venv activation with `source .venv/bin/activate` and `Copy-Item` with `cp`. Keep both services running.
+```text
+http://localhost:3000
+```
 
-> The browser calls Next.js at `/backend/api/v1/...`, which proxies to FastAPI at the server-only `API_ORIGIN` (default `http://localhost:8000`). **Do not** configure `NEXT_PUBLIC_API_URL` or put secrets in the frontend; HTTP-only cookies are first-party and never exposed to application JavaScript.
+Login page:
 
-## Run tests and builds
+```text
+http://localhost:3000/login
+```
 
-**Backend**
-```powershell
-cd Backend
+Both the frontend and backend must be running for the complete application to work.
+
+---
+
+## Step 5 - macOS and Linux
+
+The repository includes:
+
+```bash
+bash START_MAC_LINUX.sh
+```
+
+Alternatively, create a Python virtual environment, install the backend requirements, and start Uvicorn manually. Run the Next.js frontend in a separate terminal using `npm ci` and `npm run dev`.
+
+---
+
+# Local Demo Account and Sample Data
+
+The repository contains a development-only data generator:
+
+```text
+Backend/seed_demo.py
+```
+
+It creates a fictional demonstration account and financial records across the main features.
+
+From `Backend/`, using the project's Python environment:
+
+```bash
+python seed_demo.py
+```
+
+Verify the demo data:
+
+```bash
+python seed_demo.py --verify
+```
+
+To intentionally recreate the demo account and its records:
+
+```bash
+python seed_demo.py --reset-demo
+```
+
+**Warning:** `--reset-demo` deletes the existing demo user's records before recreating them. It is intended only for local development.
+
+### Typical seeded data
+
+The demo generator can populate:
+
+- Wallets and opening balances
+- Income, expenses, and transfers
+- Monthly budgets
+- Savings goals
+- Calendar events
+- Loans and repayments
+- Subscriptions
+- NestAI conversation history
+
+Demo credentials are defined in `Backend/seed_demo.py`. They are publicly known development credentials and must never be used for a live financial account.
+
+### Note on GitHub
+
+The SQLite database is **not included in a normal Git commit** because `.gitignore` excludes database files. Run the seed script after cloning if you want the sample account and records.
+
+---
+
+# Running MoneyNest
+
+Two development servers run together:
+
+```text
++-------------------------------+
+| Terminal 1 - FastAPI Backend  |
+| http://localhost:8000         |
++-------------------------------+
+
++-------------------------------+
+| Terminal 2 - Next.js Frontend |
+| http://localhost:3000         |
++-------------------------------+
+```
+
+### Verify the backend
+
+Open:
+
+```text
+http://localhost:8000/health
+```
+
+Expected response when the database is reachable:
+
+```json
+{
+  "status": "ok",
+  "application": "MoneyNest API"
+}
+```
+
+### Open the application
+
+```text
+http://localhost:3000/login
+```
+
+Create a local account or seed the fictional demo data before signing in.
+
+---
+
+# API Overview
+
+The backend uses the prefix:
+
+```text
+/api/v1
+```
+
+The frontend reaches these endpoints through `/backend/api/v1`.
+
+## Health
+
+```http
+GET /health
+```
+
+## Authentication
+
+```http
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/logout
+GET  /api/v1/auth/me
+POST /api/v1/auth/change-password
+POST /api/v1/auth/forgot-password
+POST /api/v1/auth/reset-password
+```
+
+### Example registration request
+
+```http
+POST /api/v1/auth/register
+Content-Type: application/json
+```
+
+```json
+{
+  "full_name": "Example User",
+  "email": "example@example.com",
+  "password": "choose-a-unique-password"
+}
+```
+
+### Example login request
+
+```http
+POST /api/v1/auth/login
+Content-Type: application/json
+```
+
+```json
+{
+  "email": "example@example.com",
+  "password": "choose-a-unique-password"
+}
+```
+
+## User Settings
+
+```http
+GET   /api/v1/settings
+PATCH /api/v1/settings
+```
+
+## Finance Resources
+
+The same REST pattern serves these resources:
+
+```text
+wallets
+transactions
+budgets
+savings-goals
+calendar
+loans-debts
+subscriptions
+```
+
+Operations:
+
+```http
+GET    /api/v1/data/{resource}
+GET    /api/v1/data/{resource}/{item_id}
+POST   /api/v1/data/{resource}
+PATCH  /api/v1/data/{resource}/{item_id}
+DELETE /api/v1/data/{resource}/{item_id}
+```
+
+## Savings Contributions and Loan Repayments
+
+```http
+POST /api/v1/data/savings-goals/{goal_id}/contribute
+POST /api/v1/data/loans-debts/{loan_id}/repay
+```
+
+## Financial Reports
+
+```http
+GET /api/v1/dashboard
+GET /api/v1/analytics
+GET /api/v1/financial-health
+```
+
+## NestAI
+
+```http
+POST   /api/v1/ai/chat
+GET    /api/v1/ai/conversations
+GET    /api/v1/ai/conversations/{conversation_id}
+DELETE /api/v1/ai/conversations/{conversation_id}
+```
+
+Protected endpoints require an authenticated session. The same-origin frontend proxy handles cookie-based browser access.
+
+---
+
+# Configuration and Environment
+
+## Backend Configuration
+
+Copy:
+
+```text
+Backend/.env.example
+```
+
+to:
+
+```text
+Backend/.env
+```
+
+Main settings:
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_ENV` | `development` or `production` |
+| `DATABASE_URL` | Database connection string |
+| `JWT_SECRET` | Secret for signed sessions |
+| `ACCESS_TOKEN_MINUTES` | Session lifetime |
+| `COOKIE_SECURE` | HTTPS-only cookies |
+| `FRONTEND_ORIGINS` | Allowed browser origins |
+| `FRONTEND_URL` | Frontend address for links |
+| `SMTP_HOST` / `SMTP_PORT` | Mail server for password recovery |
+| `SMTP_USER` / `SMTP_PASSWORD` | Mail credentials |
+| `SMTP_FROM` | Sender address |
+| `OPENAI_API_KEY` | Optional external AI support |
+| `OPENAI_MODEL` | Optional model selection |
+
+## Frontend Configuration
+
+Copy:
+
+```text
+Frontend/.env.example
+```
+
+to:
+
+```text
+Frontend/.env.local
+```
+
+Local default:
+
+```env
+API_ORIGIN=http://localhost:8000
+```
+
+For a hosted backend, replace the URL with the real backend origin.
+
+### Never commit secrets
+
+Do not upload:
+
+```text
+Backend/.env
+Frontend/.env.local
+Backend/moneynest.db
+Backend/.venv/
+Frontend/node_modules/
+Frontend/.next/
+```
+
+The project's `.gitignore` excludes local environment files, dependencies, and database files. Check `git status` before every push.
+
+---
+
+# Testing
+
+MoneyNest includes automated backend tests and a frontend TypeScript check.
+
+## Backend Tests
+
+From the `Backend` directory:
+
+```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -q tests
 ```
 
-**Frontend**
-```powershell
-cd Frontend
+The existing backend suite covers:
+
+- Registration, login, logout, and sessions
+- Authenticated user isolation
+- Wallet balances and internal transfers
+- Transaction validation
+- Budget validation and duplicate safeguards
+- Savings contributions
+- Loan repayments
+- Reports and account settings
+- Password recovery behavior
+- Create/update/delete operations for supported resources
+
+**Last verified project snapshot:** 18 backend tests passed. This is not a substitute for production acceptance or penetration testing.
+
+## Demo API Verification
+
+After seeding the local demo database:
+
+```bash
+python verify_demo.py
+```
+
+This checks the seeded account and several backend API responses.
+
+## Frontend Type Checking
+
+From the `Frontend` directory:
+
+```bash
 npm ci
 npm run lint
+```
+
+## Production Build
+
+```bash
 npm run build
 ```
 
-`npm run lint` performs a TypeScript check. `npm run build` requires Next.js's native compiler for **your operating system**, downloaded as part of installation.
+A complete production build, real browser login flows, and live deployment should be checked on the target environment before release.
 
-## Production configuration
+---
 
-1. Use a managed **PostgreSQL** database with TLS. Example:
-   `postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require`
-2. In `Backend/.env` (or deployment secrets), set `APP_ENV=production`, `DATABASE_URL`, a new random `JWT_SECRET` of at least 32 characters, `FRONTEND_ORIGINS=https://YOUR-DOMAIN`, `FRONTEND_URL=https://YOUR-DOMAIN`, and SMTP settings. Production fails to start without a strong JWT secret or PostgreSQL.
-3. HTTPS must be enabled at the public site; production session cookies use `Secure`, `HttpOnly`, and `SameSite=Lax`.
-4. Set `Frontend/.env.local` (or deployment environment) with `API_ORIGIN` pointing at FastAPI's *server-reachable* address. Do not expose the database, SMTP password, JWT key, or OpenAI key in Next.js public env variables.
-5. Use a production ASGI process manager / reverse proxy. Protect the API with network controls, shared rate limits, logging, and monitoring. The included rate limiter is in-memory **per process**, not distributed.
-6. Configure routine encrypted database backups, disaster recovery, error monitoring, and privacy/compliance processes before onboarding real users.
-7. For **existing PostgreSQL installations**, back up first and apply [`Backend/migrations/001_precision_postgresql.sql`](Backend/migrations/001_precision_postgresql.sql) once. `Base.metadata.create_all()` creates missing tables but **does not upgrade existing column types**. New installations do not need this migration.
-8. Remove the old `NEXT_PUBLIC_API_URL` override from prior installations, because cross-origin credentials will no longer be used.
+# Troubleshooting
 
-### Authentication and password reset
+## Python environment fails on another computer
 
-Authentication uses signed, expiring **HttpOnly cookies**, validated against each user's current password hash, so a password change invalidates earlier sessions. Account-changing cookie requests require a configured `Origin` (CSRF mitigation). Registration/login and AI requests have basic rate limiting.
+**Symptom:** The startup script reports that Python cannot be found at a path belonging to the previous PC.
 
-The password-reset endpoint **never returns a reset token to a public API client**, even in development. Set `SMTP_HOST` and `SMTP_FROM` to send emailed reset links. When testing entirely on localhost without an email provider, set `DEV_CONSOLE_RESET=true` under `APP_ENV=development` and read the reset link in the **backend terminal**. Never enable it on an internet-facing service.
+**Cause:** The copied `.venv` contains machine-specific paths.
 
-For compatibility with trusted CLI integrations, signed bearer authorization is also supported by the backend, but the browser **does not store bearer tokens in local storage**.
+**Fix (Windows CMD, from the project root):**
 
-### Precision, data safety and scope
+```bat
+rmdir /s /q Backend\.venv
+py -3.13 -m venv Backend\.venv
+START_WINDOWS.bat
+```
 
-- Financial amounts use fixed-precision `NUMERIC(...,2)` columns and Python `Decimal` calculations; amounts are validated to two decimal places.
-- Every record and AI conversation is scoped to the authenticated user.
-- Transfers move value between two wallets without being counted as income or expenses.
-- The browser validates forms, but the backend enforces ownership, wallet relationships, required values, amount limits and monthly-budget uniqueness.
-- You cannot remove a wallet with linked transactions, or silently switch account currency after you have entered financial records.
-- Savings goal contributions track progress **only**; they do not move actual funds. A loan repayment optionally posts the corresponding income or expense if you choose a wallet.
-- Subscription entries and calendar events are **tracking/reminders**; they do not initiate payments or generate bank transactions automatically.
-- Financial reports reflect **user-entered records**, not independently verified bank data. MoneyNest has no bank integration and does not provide regulated financial advice.
-- With `OPENAI_API_KEY` enabled, the backend shares limited account aggregates, goal labels and recent conversation context with the configured AI provider. Without a key, NestAI uses local guidance and makes no external AI request.
+Delete the environment only after closing programs currently using it. Do not delete the database.
 
-## What changed in the premium update?
+---
 
-- A redesigned green-gradient dashboard hero, modern typography, spacious statistic cards, richer charts, clearer tables, search/filter/export tools and improved mobile navigation.
-- Simplified forms and empty states; consistent currency and locally correct dates.
-- Added savings contributions, loan repayment flows, change-password UI, real chat history deletion, keyboard search shortcut, pagination and CSV export.
-- Hardened authentication and secrets, account isolation, input validation and session handling.
-- Fixed SQLite-only budget queries so they work with PostgreSQL too.
-- Added PostgreSQL decimal migration and API tests that exercise all 7 CRUD modules.
-- Removed bundled `node_modules`, Python environments, local databases, debug secrets and generated build files from the distributable.
+## `pydantic-core` fails to build
 
-## Limitations and verification
+**Symptom:** pip attempts to build a Rust library and reports `maturin`, `cargo`, or Microsoft C++ compilation errors.
 
-This package contains **editable source**, not installed dependencies. Automated FastAPI tests and a TypeScript check were run during development. A full Next.js native **production build** could not be completed in the offline evaluation environment because the archived dependencies came from Windows and the matching Linux SWC compiler was unavailable. Run `npm ci && npm run build` on the deployment machine before release and test with a real PostgreSQL instance. Production-hardening work (e.g., centrally enforced rate limiting, external penetration testing, operational backups and monitoring) is still the deployer's responsibility.
-#   M o n e y N e s t  
- 
+**Likely cause:** The installed Python version does not have a compatible prebuilt wheel for the project's pinned dependencies.
+
+**Recommended approach:** Use 64-bit Python 3.13 for this project and recreate the virtual environment. Avoid installing Rust or C++ build tools unless you deliberately intend to compile dependencies from source.
+
+---
+
+## `psycopg-binary` has no matching distribution
+
+Check the Python version and architecture:
+
+```bat
+py -0p
+py -3.13 --version
+```
+
+Recreate the environment using a compatible Python version, then retry the installation. Do not change dependency versions blindly without testing the full environment.
+
+---
+
+## Node.js runs the wrong executable on Windows
+
+**Symptom:** `node` gives no useful output or npm terminates unexpectedly.
+
+Check:
+
+```bat
+where node
+node.exe --version
+```
+
+The expected Node.js installation is typically under:
+
+```text
+C:\Program Files\nodejs\
+```
+
+If another executable appears first in `PATH`, correct the executable resolution before running the frontend.
+
+---
+
+## Frontend starts but data does not load
+
+Check that FastAPI is running:
+
+```text
+http://localhost:8000/health
+```
+
+Verify `Frontend/.env.local` contains a reachable `API_ORIGIN`. Then restart the frontend development server.
+
+---
+
+## Demo account does not exist after cloning
+
+The GitHub repository does not include the local SQLite database.
+
+From `Backend/`, run:
+
+```bash
+python seed_demo.py
+```
+
+The script creates the development demo account and records.
+
+---
+
+## Forgot Password does not send email
+
+The password recovery API requires SMTP configuration. Without an email service, the public workflow cannot deliver messages.
+
+Set the appropriate `SMTP_*` variables in the backend environment and test the flow with a development account.
+
+---
+
+## NestAI does not return an external model response
+
+An external OpenAI response requires a valid `OPENAI_API_KEY` and access to the configured model. Without an API key, the application uses its locally available guidance behavior.
+
+---
+
+# Development Workflow
+
+A practical development and verification sequence:
+
+```text
+1. Clone Repository
+       |
+       v
+2. Create Backend Virtual Environment
+       |
+       v
+3. Install Python Dependencies
+       |
+       v
+4. Start FastAPI
+       |
+       v
+5. Verify /health
+       |
+       v
+6. Install Frontend Dependencies
+       |
+       v
+7. Start Next.js
+       |
+       v
+8. Register or Seed Local Demo Account
+       |
+       v
+9. Test Finance Features
+       |
+       v
+10. Run Backend Tests and TypeScript Check
+```
+
+For changes to a finance module, update both the API/data validation and the relevant frontend component when necessary.
+
+---
+
+# Current Limitations
+
+MoneyNest is currently an academic software project. It is not a bank, payment processor, or certified financial advisory system.
+
+Known limitations include:
+
+- Financial records are entered manually.
+- Live bank and mobile banking synchronization is not available.
+- Subscriptions are tracked, not automatically charged or cancelled.
+- The financial health indicator is informational, not a credit score.
+- Simulator results are hypothetical, not guaranteed forecasts.
+- External NestAI responses require an API key and possibly paid API usage.
+- Email-based account recovery requires a configured mail service.
+- Production hosting, monitoring, backups, and end-to-end browser validation need additional work.
+
+---
+
+# Roadmap
+
+## Phase 1 - Core Finance Platform
+
+- [x] Account registration and authentication
+- [x] Wallet and transaction management
+- [x] Budget tracking
+- [x] Savings goals
+- [x] Money calendar
+- [x] Loans and debts
+- [x] Subscription records
+- [x] Dashboard and analytics
+
+## Phase 2 - Financial Planning
+
+- [x] Financial health indicator
+- [x] Future scenario simulator
+- [x] NestAI conversation history
+- [x] Local data-grounded guidance
+- [ ] More detailed planning reports
+- [ ] Customizable financial dashboards
+- [ ] Better scheduled reminders
+
+## Phase 3 - Integrations and Reliability
+
+- [ ] Optional bank-data integrations
+- [ ] Automated transaction imports
+- [ ] Production email delivery
+- [ ] Background notification services
+- [ ] Automated frontend end-to-end tests
+- [ ] Formal backup and restore procedures
+- [ ] Deployment monitoring and alerts
+
+## Phase 4 - Production Readiness
+
+- [ ] Hosted PostgreSQL deployment validation
+- [ ] Complete performance and security review
+- [ ] Production-grade logging and observability
+- [ ] Accessibility audit
+- [ ] Release documentation and operational procedures
+
+---
+
+# Future Vision
+
+The long-term goal is to make MoneyNest a more dependable personal finance workspace.
+
+```text
+                   MONEYNEST
+                       |
+        +--------------+--------------+
+        |              |              |
+        v              v              v
+     TRACKING       PLANNING       INSIGHTS
+        |              |              |
+        +--------------+--------------+
+                       |
+                       v
+               CONNECTED FINANCE DATA
+                       |
+        +--------------+--------------+
+        |              |              |
+        v              v              v
+   SMART IMPORTS    REMINDERS     BETTER REPORTS
+                       |
+                       v
+            MORE INFORMED DECISIONS
+```
+
+Future development will focus on better data capture, more useful analysis, and stronger deployment practices rather than adding features without a clear purpose.
+
+---
+
+# Contributing
+
+Contributions and improvements can be proposed through GitHub issues or pull requests when repository access is available.
+
+## Recommended contribution process
+
+1. Fork the repository or create a working branch.
+2. Make a focused change.
+3. Test the related backend and frontend behavior.
+4. Document any change in configuration or behavior.
+5. Open a pull request describing what changed and how it was tested.
+
+Example:
+
+```bash
+git checkout -b feature/budget-improvements
+git add .
+git commit -m "Improve budget progress calculations"
+git push origin feature/budget-improvements
+```
+
+Do not include secrets, `.env` files, virtual environments, or local database records in commits.
+
+---
+
+# GitHub Repository
+
+**Repository:** [github.com/durgam-44/MoneyNest](https://github.com/durgam-44/MoneyNest)
+
+**Developer:** [durgam-44](https://github.com/durgam-44)
+
+---
+
+# Disclaimer
+
+MoneyNest is developed for educational, software engineering, and demonstration purposes.
+
+The project does not provide banking services, execute real payments, or guarantee the accuracy of financial decisions. Any financial health indicators, projections, or AI responses are informational and should not be treated as professional financial advice.
+
+Do not enter real financial credentials or sensitive personal data into a publicly shared demo installation.
+
+---
+
+# License
+
+No open-source license is included in the current repository.
+
+Until a license is added, the source code is **not automatically licensed for reuse, modification, or redistribution by third parties**. If the project is later released as open source, an explicit license should be chosen.
+
+---
+
+# Author
+
+<p align="center">
+  <b>MoneyNest</b>
+  <br>
+  Personal Finance Management Platform
+  <br><br>
+  Developed by <b>durgam-44</b>
+  <br><br>
+  <a href="https://github.com/durgam-44">
+    <img src="https://img.shields.io/badge/GitHub-durgam--44-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <b>MoneyNest — Keep your finances in focus.</b>
+</p>
